@@ -34,5 +34,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SmartCam-debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apkw
+          name: smartcam-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
