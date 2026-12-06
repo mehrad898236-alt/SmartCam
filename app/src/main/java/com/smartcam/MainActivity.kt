@@ -227,6 +227,28 @@ class MainActivity : Activity(), SensorEventListener {
             background = rounded(0xF0181E28.toInt(), 26)
         }
 
+        val panelHeader = TextView(this).apply {
+            text = "SMARTCAM CONTROLS   ⌄"
+            textSize = 13f
+            letterSpacing = 0.1f
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            setTextColor(accent)
+            gravity = Gravity.CENTER
+            setPadding(dp(8), dp(8), dp(8), dp(12))
+            isClickable = true
+        }
+        val panelContent = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
+        var panelExpanded = false
+        panelHeader.setOnClickListener {
+            panelExpanded = !panelExpanded
+            panelContent.visibility = if (panelExpanded) View.VISIBLE else View.GONE
+            panelHeader.text = if (panelExpanded) "SMARTCAM CONTROLS   ⌃" else "SMARTCAM CONTROLS   ⌄"
+        }
+        panel.addView(panelHeader)
+
         brightnessText = TextView(this).apply {
             text = "Analyzing lighting..."
             textSize = 13f
@@ -234,7 +256,7 @@ class MainActivity : Activity(), SensorEventListener {
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, dp(10))
         }
-        panel.addView(
+        panelContent.addView(
             brightnessText,
             LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -252,7 +274,7 @@ class MainActivity : Activity(), SensorEventListener {
             setPadding(dp(8), dp(12), dp(8), dp(12))
             background = rounded(0xFF222B38.toInt(), 16)
         }
-        panel.addView(
+        panelContent.addView(
             settingsText,
             LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -269,7 +291,7 @@ class MainActivity : Activity(), SensorEventListener {
             setTextColor(secondaryText)
             setPadding(dp(2), dp(2), 0, dp(6))
         }
-        panel.addView(subjectLabel)
+        panelContent.addView(subjectLabel)
 
         subjectSpinner = Spinner(this)
         val adapter = ArrayAdapter(
@@ -281,7 +303,7 @@ class MainActivity : Activity(), SensorEventListener {
         subjectSpinner.adapter = adapter
         subjectSpinner.setSelection(0)
         subjectSpinner.background = rounded(0xFF222B38.toInt(), 12)
-        panel.addView(
+        panelContent.addView(
             subjectSpinner,
             LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -308,7 +330,7 @@ class MainActivity : Activity(), SensorEventListener {
             setTextColor(Color.WHITE)
             typeface = android.graphics.Typeface.DEFAULT_BOLD
         }
-        panel.addView(coachTitle)
+        panelContent.addView(coachTitle)
 
         coachText = TextView(this).apply {
             textSize = 13f
@@ -316,7 +338,7 @@ class MainActivity : Activity(), SensorEventListener {
             setLineSpacing(dp(3).toFloat(), 1f)
             setPadding(0, dp(5), 0, dp(8))
         }
-        panel.addView(coachText)
+        panelContent.addView(coachText)
 
         levelText = TextView(this).apply {
             text = "LEVEL  •  Hold your phone steady"
@@ -326,7 +348,7 @@ class MainActivity : Activity(), SensorEventListener {
             setPadding(dp(8), dp(9), dp(8), dp(9))
             background = rounded(0xFF222B38.toInt(), 12)
         }
-        panel.addView(
+        panelContent.addView(
             levelText,
             LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -358,7 +380,8 @@ class MainActivity : Activity(), SensorEventListener {
             gravity = Gravity.CENTER
             setPadding(0, dp(9), 0, 0)
         }
-        panel.addView(hint)
+        panelContent.addView(hint)
+        panel.addView(panelContent)
 
         bottomScroll.addView(panel)
         val bottomParams = FrameLayout.LayoutParams(
