@@ -29,6 +29,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
+import android.media.MediaActionSound
 
 class MainActivity : Activity() {
 
@@ -44,6 +45,7 @@ class MainActivity : Activity() {
     private var photoReader: ImageReader? = null
 
     private var openingCamera = false
+    private val shutterSound = MediaActionSound()
     private var lastAnalysisTime = 0L
     private var currentBrightness = 50
 
@@ -437,6 +439,7 @@ class MainActivity : Activity() {
 
         try {
             captureButton.isEnabled = false
+            shutterSound.play(MediaActionSound.SHUTTER_CLICK)
 
             val request = camera.createCaptureRequest(
                 CameraDevice.TEMPLATE_STILL_CAPTURE
